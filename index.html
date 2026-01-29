@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title> Web Layout </title>
+<link rel="icon" href="jay.jpg" type="image/x-icon">
+
+<style>
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: #C5D3C1;
+    min-height: 300px;
+    text-align: center;
+}
+
+
+.sidebar {
+    width: 30%;
+    background: #F5F1E8;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #5C4A3A;
+    cursor: pointer;
+}
+
+.sidebar ul li a:hover {
+    background: #D8CFC4;
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #8FA98F;
+}
+
+ul.nav li a {
+    display: block;
+    color: #F5F1E8;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+ul.nav li a:hover {
+    background-color: #D8CFC4;
+    color: black;
+}
+
+header {
+    background-color: #8FA98F;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: #F5F1E8;
+}
+
+footer {
+    background-color: #5C7A5C;
+    padding: 5px;
+    text-align: center;
+    color: #F5F1E8;
+}
+
+
+
+#mission {
+    background-color: lavender;
+    color: red;
+    font-family: 'Curlz MT', cursive;
+}
+
+#vision {
+    color: red;
+}
+
+#vision p {
+    color: skyblue;
+    font-size: 1.5em;
+}
+
+#core-values {
+    background-color: lavender;
+    color: green;
+    text-align: center;
+}
+
+#core-values p {
+    font-weight: bold;
+}
+
+hr {
+    border: 1px solid #ccc;
+    margin: 1em 0;
+}
+
+.name {
+    color: darkmagenta;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School </h3>
+</header>
+
+<ul class="nav">
+    <li><a onclick="loadPage('home')"> Home </a></li>
+    <li><a onclick="loadPage('q1')"> First Quarter </a></li>
+    <li><a onclick="loadPage('q2')"> Second Quarter </a></li>
+    <li><a onclick="loadPage('about')"> About </a></li>
+</ul>
+
+<section>
+
+<div class="container">
+
+    <nav class="sidebar">
+        <ul>
+            <li><a onclick="loadSidebar('home')"> School Profile </a></li>
+            <li><a onclick="loadSidebar('shs')"> SHS </a></li>
+            <li><a onclick="loadSidebar('jhs')"> JHS </a></li>
+        </ul>
+    </nav>
+
+    <article id="content">
+
+        <img src="jay.jpg" width="300"><br>
+
+        <a href="https://www.facebook.com/share/1ChALktgDE/">
+            <h1 class="name">Jhon ruan Rodriguez </h1>
+        </a>
+
+
+<a href="https://en.wikipedia.org/wiki/Mount_Banahaw">
+            <p>10 - Banahaw</p>
+        </a>
+
+        <p>There's no dignity when desperation exist</p>
+
+    </article>
+
+</div>
+
+</section>
+
+<footer>
+    <p> © Fourth Year Students Batch 2025-2026</p>
+</footer>
+
+<script>
+
+function loadPage(page) {
+
+    const content = document.getElementById("content");
+
+    if (page === "home") {
+        content.innerHTML = `
+            <img src="baby.jpeg" width="300"><br>
+
+            <a href="https://www.facebook.com/aelbournee?mibextid=ZbWKwL">
+                <h1 class="name">jhon ruan Rodriguez</h1>
+            </a>
+
+            <a href="https://en.wikipedia.org/wiki/Mount_Banahaw">
+                <p>10 - Banahaw</p>
+            </a>
+
+            <p>There's no dignity when desperation exist</p>
+        `;
+    }
+
+    else if (page === "q1") {
+        content.innerHTML = `
+            <h1>1st Quarter</h1><br>
+
+            <a href="schoolprofileq1.html">Click to open School Profile</a><br><br>  
+            <a href="digiart.html">Click to open Digital Art</a><br><br>
+            <a href="border.html">Click to open CSS Border</a><br><br>  
+            <a href="pt2.html">Click to open Performance Task 2</a><br><br>
+        `;
+    }
+
+
+else if (page === "q2") {
+        content.innerHTML = `
+            <h1>2nd Quarter</h1><br>
+
+            <a href="activity 1.html">Click to open Image Map</a><br><br>  
+            <a href="profile.html">Click to open e-portfolio</a><br><br>  
+            <a href="act3earthquake.html">Click to open list</a><br><br>
+            <a href="act4table.html">Click to open table</a><br><br>
+        `;
+    }
+
+    else if (page === "about") {
+        content.innerHTML = `
+            <h1>jhon ruan Rodriguez</h1>
+
+            <h2>About 10-Banahaw:</h2>
+            <p>
+                Mount Banahaw is an active volcano located between Laguna and Quezon in the Philippines. 
+                It is known as a sacred mountain, often visited by pilgrims and nature lovers. 
+                Many people believe that its waters and forests have spiritual and healing properties.
+            </p>
+
+            <h2>Facebook link:</h2>
+            <a href="https://www.facebook.com/aelbournee?mibextid=ZbWKwL" target="_blank">
+                https://www.facebook.com/aelbournee
+            </a>
+        `;
+    }
+}
+
+
+function loadSidebar(section) {
+
+    const content = document.getElementById("content");
+
+    if (section === "home") {
+        content.innerHTML = `
